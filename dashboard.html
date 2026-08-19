@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DMS Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-[#FAFBFD]">
+
+  <div class="flex min-h-screen">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full bg-[#FFFFFF] border-r border-gray-200 flex flex-col transition-transform duration-300 xl:static xl:z-auto xl:translate-x-0 xl:shrink-0 xl:transition-all"
+    >
+
+      <!-- Sidebar Header -->
+      <div class="h-20 flex items-center px-5 border-b border-gray-100">
+
+        <!-- DMS -->
+        <span class="ml-3 text-xl font-semibold text-gray-800">
+          DMS
+        </span>
+
+      </div>
+
+
+      <!-- Sidebar Menu -->
+      <nav class="flex-1 p-4">
+
+        <a
+          href="#"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gray-100 text-gray-800 font-medium"
+        >
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          <span id="dashboardText" class="whitespace-nowrap">Dashboard</span>
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <div id="sidebarOverlay" class="fixed inset-0 z-30 hidden bg-gray-900/30 xl:hidden"></div>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+
+      <header
+        class="relative min-h-20 bg-[#FAFBFD] border-b border-gray-200 px-4 py-3 sm:px-6 xl:flex xl:items-center xl:justify-between xl:px-8 xl:py-0"
+      >
+
+      <!-- ================= LEFT ================= -->
+      <div class="flex w-full items-center gap-3 xl:w-auto">
+
+          <!-- Sidebar Toggle -->
+          <button
+            id="sidebarToggle"
+            aria-label="Buka menu navigasi"
+            type="button"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white transition hover:bg-gray-50"
+          >
+            <i data-lucide="menu" class="h-5 w-5 text-gray-600"></i>
+          </button>
+
+
+          <!-- Dashboard -->
+          <div class="flex min-w-0 flex-col justify-center">
+
+            <h1 class="text-[18px] font-semibold leading-tight text-gray-800 xl:text-[20px]">
+              Dashboard
+            </h1>
+
+            <p class="mt-1 text-[11px] text-gray-500 sm:text-[12px]">
+              18 Agustus 2026
+            </p>
+
+          </div>
+
+
+          <!-- ================= MOBILE / TABLET RIGHT ================= -->
+          <div class="ml-auto flex items-center gap-2 xl:hidden">
+
+            <!-- Notification -->
+            <button
+              id="notificationToggleMobile"
+              type="button"
+              aria-label="Notifikasi"
+              aria-expanded="false"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white transition hover:bg-gray-50"
+            >
+              <i data-lucide="bell" class="h-5 w-5 text-gray-600"></i>
+            </button>
+
+
+            <!-- Profile Icon -->
+            <button
+              id="profileToggleMobile"
+              type="button"
+              aria-label="Profil pengguna"
+              aria-expanded="false"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#398AFF]"
+            >
+              <i data-lucide="user" class="h-5 w-5 text-white"></i>
+            </button>
+
+
+            <!-- More / Scroll Down -->
+            <button
+              id="headerActionsToggle"
+              type="button"
+              aria-label="Tampilkan menu tambahan"
+              aria-expanded="false"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white transition hover:bg-gray-50"
+            >
+              <i data-lucide="chevron-down" class="h-5 w-5 text-gray-600"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================= DESKTOP / EXPANDED ACTIONS ================= -->
+        <div
+          id="headerActions"
+          class="absolute left-4 right-4 top-full z-20 mt-3 hidden w-auto flex-col gap-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:left-6 sm:right-6 xl:static xl:mt-0 xl:flex xl:w-auto xl:flex-row xl:items-center xl:gap-5 xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none"
+        >
+
+          <!-- SEARCH -->
+          <div class="relative mb-4 w-full xl:mb-0 xl:w-[328px]">
+
+            <i
+              data-lucide="search"
+              class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+            ></i>
+
+            <input
+              type="text"
+              placeholder="Search anything"
+              class="h-10 w-full rounded-full border border-gray-200 bg-white pl-11 pr-4 text-sm text-gray-700 placeholder:text-gray-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            />
+
+          </div>
+
+
+          <!-- LIGHT / DARK -->
+          <div class="flex items-center justify-between gap-4 xl:contents">
+
+            <div class="flex w-fit items-center rounded-full bg-gray-100 p-1">
+
+              <button
+                id="lightModeBtn"
+                type="button"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
+              >
+                <i data-lucide="sun" class="h-4 w-4"></i>
+              </button>
+
+              <button
+                id="darkModeBtn"
+                type="button"
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
+              >
+                <i data-lucide="moon" class="h-4 w-4"></i>
+              </button>
+
+            </div>
+
+
+          <!-- LANGUAGE -->
+          <div class="flex w-fit items-center gap-2 text-sm">
+
+              <button
+                id="idLangBtn"
+                type="button"
+                class="cursor-pointer font-semibold text-[#398AFF]"
+              >
+                ID
+              </button>
+
+              <span class="text-gray-300">|</span>
+
+              <button
+                id="enLangBtn"
+                type="button"
+                class="cursor-pointer text-gray-500 hover:text-gray-800"
+              >
+                EN
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- NOTIFICATION DESKTOP -->
+          <button
+            id="notificationToggleDesktop"
+            type="button"
+            aria-label="Notifikasi"
+            aria-expanded="false"
+            class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white transition hover:bg-gray-50 xl:flex"
+          >
+            <i data-lucide="bell" class="h-5 w-5 text-gray-600"></i>
+          </button>
+
+
+          <!-- PROFILE DESKTOP -->
+            <div
+              id="profileAvatarToggle"
+              role="button"
+              tabindex="0"
+              aria-label="Profil pengguna"
+              aria-expanded="false"
+              class="hidden items-center gap-3 xl:flex"
+            >
+
+            <!-- Profile Icon -->
+            <div
+              aria-label="Profil pengguna"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#398AFF]"
+            >
+              <i data-lucide="user" class="h-5 w-5 text-white"></i>
+            </div>
+
+
+        <!-- Name + Role -->
+        <div class="flex min-w-max flex-col">
+
+              <span class="text-sm font-semibold text-gray-800">
+                John Doe
+              </span>
+
+              <span class="text-xs text-gray-500">
+                Admin
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- ACCOUNT / SCROLL DOWN -->
+          <button
+            id="profileToggleDesktop"
+            type="button"
+            aria-label="Buka menu akun"
+            aria-expanded="false"
+            class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg transition hover:bg-gray-100 xl:flex"
+          >
+            <i data-lucide="chevron-down" class="h-5 w-5 text-gray-600"></i>
+          </button>
+
+        </div>
+
+        <!-- ================= HEADER DROPDOWNS ================= -->
+        <div
+          id="notificationDropdown"
+          class="absolute right-4 top-full z-30 mt-3 hidden w-[280px] rounded-2xl border border-gray-200 bg-white p-4 shadow-lg sm:right-6"
+        >
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold text-slate-900">Notifications</h2>
+            <span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">3 New</span>
+          </div>
+          <div class="mt-3 divide-y divide-gray-100">
+            <p class="py-3 text-sm text-slate-600">New device request needs your approval.</p>
+            <p class="py-3 text-sm text-slate-600">A device return was completed.</p>
+            <p class="py-3 text-sm text-slate-600">One return is overdue.</p>
+          </div>
+        </div>
+
+        <div
+          id="profileDropdown"
+          class="absolute right-4 top-full z-30 mt-3 hidden w-[240px] rounded-2xl border border-gray-200 bg-white p-4 shadow-lg sm:right-6"
+        >
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#398AFF]">
+              <i data-lucide="user" class="h-5 w-5 text-white"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-900">John Doe</p>
+              <p class="text-xs text-slate-500">Admin</p>
+            </div>
+          </div>
+
+          <div class="my-4 border-t border-gray-100"></div>
+
+          <div class="space-y-1">
+            <button type="button" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-gray-50">
+              <i data-lucide="user-round-pen" class="h-4 w-4 text-slate-500"></i>
+              Edit Profile
+            </button>
+            <button type="button" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-gray-50">
+              <i data-lucide="scan-line" class="h-4 w-4 text-slate-500"></i>
+              Scan QR
+            </button>
+            <button type="button" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-red-500 transition hover:bg-red-50">
+              <i data-lucide="log-out" class="h-4 w-4"></i>
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+      </header>
+
+
+      <!-- ================= CONTENT ================= -->
+      <main class="flex-1 p-4 sm:p-6 xl:p-8">
+
+        <!-- Card -->
+        <div
+          class="relative w-full overflow-hidden rounded-[28px] bg-white p-4 sm:rounded-[40px] sm:p-6 xl:rounded-[50px]"
+          style="box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);"
+        >
+          <div
+            class="pointer-events-none absolute inset-0 hidden xl:block"
+            style="background-image: url('./assets/card-bg.png'); background-position: right 18px bottom; background-repeat: no-repeat; background-size: auto 90%;"
+            aria-hidden="true"
+          ></div>
+          <div class="relative z-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
+
+            <!-- Total Devices -->
+            <div class="relative min-h-[180px] p-4 sm:min-h-[200px] sm:p-5 xl:min-h-[232px] xl:p-6">
+
+              <!-- Label -->
+              <span class="w-fit rounded-full bg-blue-500 px-3 py-1 text-sm font-semibold text-white sm:text-base">
+                Total Devices
+              </span>
+
+              <!-- Angka di kanan bawah -->
+              <div class="absolute bottom-4 right-4 text-right sm:bottom-4 sm:right-5 xl:bottom-4 xl:right-6">
+                <p class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+                  2498
+                </p>
+
+                <p class="mt-1 text-sm text-slate-900 sm:text-base">
+                  Devices
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Status Cards -->
+            <div class="flex min-h-[180px] flex-col justify-between rounded-2xl border border-white/70 bg-[#EFEFEF]/55 p-4 shadow-sm backdrop-blur-md sm:min-h-[200px] xl:min-h-[232px]">
+              <div>
+                <span class="w-fit rounded-full bg-emerald-500 px-3 py-1 text-sm font-semibold text-white sm:text-base">
+                  Available
+                </span>
+              </div>
+              <div class="text-right">
+                <p class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">1643</p>
+                <p class="mt-1 text-sm font-medium text-slate-900">Devices</p>
+              </div>
+            </div>
+
+            <div class="flex min-h-[180px] flex-col justify-between rounded-2xl border border-white/70 bg-[#EFEFEF]/55 p-4 shadow-sm backdrop-blur-md sm:min-h-[200px] xl:min-h-[232px]">
+              <div>
+                <span class="w-fit rounded-full bg-blue-600 px-3 py-1 text-sm font-semibold text-white sm:text-base">
+                  In Use
+                </span>
+              </div>
+              <div class="text-right">
+                <p class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">800</p>
+                <p class="mt-1 text-sm font-medium text-slate-900">Devices</p>
+              </div>
+            </div>
+
+            <div class="flex min-h-[180px] flex-col justify-between rounded-2xl border border-white/70 bg-[#EFEFEF]/55 p-4 shadow-sm backdrop-blur-md sm:min-h-[200px] xl:min-h-[232px]">
+              <div>
+                <span class="w-fit rounded-full bg-orange-400 px-3 py-1 text-sm font-semibold text-white sm:text-base">
+                  Damaged
+                </span>
+              </div>
+              <div class="text-right">
+                <p class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">50</p>
+                <p class="mt-1 text-sm font-medium text-slate-900">Devices</p>
+              </div>
+            </div>
+
+            <div class="flex min-h-[180px] flex-col justify-between rounded-2xl border border-white/70 bg-[#EFEFEF]/55 p-4 shadow-sm backdrop-blur-md sm:min-h-[200px] xl:min-h-[232px]">
+              <div>
+                <span class="w-fit rounded-full bg-red-500 px-3 py-1 text-sm font-semibold text-white sm:text-base">
+                  Lost
+                </span>
+              </div>
+              <div class="text-right">
+                <p class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">5</p>
+                <p class="mt-1 text-sm font-medium text-slate-900">Devices</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+  <!-- ================= QUICK NAVIGATION ================= -->
+  <section class="mt-8">
+
+          <!-- Title -->
+          <h2 class="text-[20px] font-semibold text-slate-900">
+            Quick Navigation
+          </h2>
+
+      <!-- Navigation Buttons -->
+      <div class="mt-4 flex flex-wrap gap-4">
+
+            <!-- Request -->
+            <button
+              type="button"
+              class="flex h-[52px] items-center gap-3 rounded-full border border-gray-200 bg-white px-5 text-[18px] font-semibold text-[#398AFF] shadow-sm transition hover:shadow-md"
+            >
+              <i data-lucide="plus" class="h-6 w-6" stroke-width="2.5"></i>
+
+              <span class="font-semibold">Request</span>
+            </button>
+
+
+            <!-- Return -->
+            <button
+              type="button"
+              class="flex h-[52px] items-center gap-3 rounded-full border border-gray-200 bg-white px-5 text-[18px] font-semibold text-[#398AFF] shadow-sm transition hover:shadow-md"
+            >
+              <i data-lucide="archive-restore" class="h-6 w-6" stroke-width="2.5"></i>
+
+              <span class="font-semibold">Return</span>
+            </button>
+
+
+            <!-- History -->
+            <button
+              type="button"
+              class="flex h-[52px] items-center gap-3 rounded-full border border-gray-200 bg-white px-5 text-[18px] font-semibold text-[#398AFF] shadow-sm transition hover:shadow-md"
+            >
+              <i data-lucide="history" class="h-6 w-6" stroke-width="2.5"></i>
+
+              <span class="font-semibold">History</span>
+            </button>
+
+
+            <!-- Scan QR -->
+            <button
+              type="button"
+              class="flex h-[52px] items-center gap-3 rounded-full border border-gray-200 bg-white px-5 text-[18px] font-semibold text-[#398AFF] shadow-sm transition hover:shadow-md"
+            >
+              <i data-lucide="qr-code" class="h-6 w-6" stroke-width="2.5"></i>
+
+              <span class="font-semibold">Scan QR</span>
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- ================= OVERVIEW CARDS ================= -->
+        <section class="mt-8 grid gap-4 xl:grid-cols-[2fr_1fr]">
+
+          <!-- Device Overview Chart -->
+          <div class="rounded-[28px] border border-gray-200 bg-white p-4 shadow-sm sm:rounded-[32px] sm:p-6">
+            <div
+              id="deviceOverviewChart"
+              data-chart-max="2000"
+              class="mt-6 grid grid-cols-[36px_minmax(0,1fr)] gap-3"
+            >
+              <div class="flex h-[240px] flex-col justify-between pb-7 text-right text-[11px] text-slate-500 sm:text-xs">
+                <span>2000</span>
+                <span>1600</span>
+                <span>1200</span>
+                <span>800</span>
+                <span>400</span>
+                <span>0</span>
+              </div>
+
+              <div class="relative h-[240px] min-w-0">
+                <div class="pointer-events-none absolute inset-x-0 top-0 flex h-[calc(100%-28px)] flex-col justify-between">
+                  <span class="border-t border-gray-200"></span>
+                  <span class="border-t border-gray-200"></span>
+                  <span class="border-t border-gray-200"></span>
+                  <span class="border-t border-gray-200"></span>
+                  <span class="border-t border-gray-200"></span>
+                  <span class="border-t border-gray-200"></span>
+                </div>
+
+                <div class="absolute inset-x-0 bottom-7 flex h-[calc(100%-28px)] items-end justify-around gap-3 px-2 sm:gap-8 sm:px-6">
+                  <div data-chart-item data-label="Available" data-value="1643" class="relative h-full flex-1">
+                    <span data-chart-value class="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-slate-900">1643</span>
+                    <div data-chart-bar class="absolute bottom-0 left-1/2 w-full max-w-16 -translate-x-1/2 rounded-t-sm bg-emerald-500 transition-all duration-500" style="height: 0%;"></div>
+                    <span data-chart-label class="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[11px] text-slate-700 sm:text-xs">Available</span>
+                  </div>
+
+                  <div data-chart-item data-label="In Use" data-value="800" class="relative h-full flex-1">
+                    <span data-chart-value class="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-slate-900">800</span>
+                    <div data-chart-bar class="absolute bottom-0 left-1/2 w-full max-w-16 -translate-x-1/2 rounded-t-sm bg-blue-600 transition-all duration-500" style="height: 0%;"></div>
+                    <span data-chart-label class="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[11px] text-slate-700 sm:text-xs">In Use</span>
+                  </div>
+
+                  <div data-chart-item data-label="Damaged" data-value="50" class="relative h-full flex-1">
+                    <span data-chart-value class="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-slate-900">50</span>
+                    <div data-chart-bar class="absolute bottom-0 left-1/2 w-full max-w-16 -translate-x-1/2 rounded-t-sm bg-orange-400 transition-all duration-500" style="height: 0%;"></div>
+                    <span data-chart-label class="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[11px] text-slate-700 sm:text-xs">Damaged</span>
+                  </div>
+
+                  <div data-chart-item data-label="Lost" data-value="5" class="relative h-full flex-1">
+                    <span data-chart-value class="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-slate-900">5</span>
+                    <div data-chart-bar class="absolute bottom-0 left-1/2 w-full max-w-16 -translate-x-1/2 rounded-t-sm bg-red-500 transition-all duration-500" style="height: 0%;"></div>
+                    <span data-chart-label class="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[11px] text-slate-700 sm:text-xs">Lost</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Request Status -->
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+            <div class="flex min-h-[140px] flex-col justify-between rounded-[28px] border border-gray-200 bg-white p-5 shadow-sm sm:rounded-[32px]">
+              <span class="w-fit rounded-full bg-blue-500 px-3 py-1 text-sm font-semibold text-white">
+                Pending Request
+              </span>
+              <div class="text-right">
+                <p class="text-4xl font-bold text-slate-900">100</p>
+                <p class="text-xs font-medium text-slate-600">Awaiting Admin Approval</p>
+              </div>
+            </div>
+
+            <div class="flex min-h-[140px] flex-col justify-between rounded-[28px] border border-gray-200 bg-white p-5 shadow-sm sm:rounded-[32px]">
+              <span class="w-fit rounded-full bg-orange-400 px-3 py-1 text-sm font-semibold text-white">
+                Waiting Returns
+              </span>
+              <div class="text-right">
+                <p class="text-4xl font-bold text-slate-900">0</p>
+                <p class="text-xs font-medium text-slate-600">Admin Inbox</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================= RECENT ACTIVITY ================= -->
+        <section class="mt-8 rounded-[28px] border border-gray-200 bg-white p-4 shadow-sm sm:rounded-[32px] sm:p-6">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900 sm:text-xl">
+              Request & Return Terbaru
+            </h2>
+            <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+              Aktivitas terbaru (request/return)
+            </p>
+          </div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-gray-100 text-xs font-medium text-slate-500">
+                  <th class="rounded-l-xl px-3 py-2 font-medium sm:px-4">User</th>
+                  <th class="px-3 py-2 font-medium sm:px-4">Device</th>
+                  <th class="px-3 py-2 font-medium sm:px-4">Type</th>
+                  <th class="px-3 py-2 font-medium sm:px-4">Status</th>
+                  <th class="rounded-r-xl px-3 py-2 font-medium sm:px-4">Date</th>
+                </tr>
+              </thead>
+
+              <tbody id="recentActivityBody" class="divide-y divide-gray-100 text-slate-700">
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 font-medium sm:px-4">Andi Pratama</td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">Laptop Dell Inspiron</td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">Request</span></td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">Pending</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">10 Aug 2026</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 font-medium sm:px-4">Budi Santoso</td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">Smartphone Samsung A54</td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">Return</span></td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-gray-200 px-2 py-1 text-[11px] font-semibold text-gray-600">Completed</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">09 Aug 2026</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 font-medium sm:px-4">Citra Wati</td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">Tablet iPad Air</td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">Request</span></td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-red-500 px-2 py-1 text-[11px] font-semibold text-white">Overdue</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">08 Aug 2026</td>
+                </tr>
+                <tr>
+                  <td class="whitespace-nowrap px-3 py-3 font-medium sm:px-4">Dedi Kurniawan</td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">Headset JBL Tune</td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">Return</span></td>
+                  <td class="px-3 py-3 sm:px-4"><span class="rounded-full bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-600">Pending</span></td>
+                  <td class="whitespace-nowrap px-3 py-3 sm:px-4">07 Aug 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+    </div>
+
+  </div>
+  
+
+
+  <!-- Lucide Icon -->
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
